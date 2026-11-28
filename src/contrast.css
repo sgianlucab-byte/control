@@ -1,0 +1,116 @@
+/* Text semantics are independent of the green accent used for surfaces and icons. */
+main :is(h1, h2, h3, strong),
+.brand,
+.mobile-brand,
+label,
+legend {
+  color: var(--text-primary);
+}
+.subtitle,
+.eyebrow,
+.desktop-label,
+.privacy,
+.nav-item,
+.bottom-nav button,
+.metric > span:not(.metric-icon),
+.daily > span,
+.cycle-label,
+.available-detail span,
+.transaction-copy small,
+.category-total span,
+.category-card small,
+.wish-card p,
+.wish-bottom > span,
+.empty,
+.empty-text,
+.chart-column small,
+.day-chart small,
+.week-grid small,
+.stats-filter .muted,
+.chip,
+.count,
+.avatar,
+.compact-reflection {
+  color: var(--text-secondary);
+}
+.help,
+.page-footer,
+.local-status {
+  color: var(--text-muted);
+}
+input,
+textarea,
+select {
+  color: var(--text-primary);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.text-button,
+.selected,
+.theme.selected,
+.planning-number {
+  color: var(--text-primary);
+}
+.nav-item.selected,
+.bottom-nav button.selected {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.bottom-nav button.selected span {
+  color: var(--text-primary);
+}
+.nav-item.selected > svg,
+.bottom-nav button.selected > svg,
+.chip > svg {
+  color: var(--primary);
+}
+.theme.selected {
+  border-color: var(--primary);
+}
+.primary,
+[data-theme="dark"] .primary,
+.brand-icon,
+[data-theme="dark"] .brand-icon,
+.quick-add,
+[data-theme="dark"] .quick-add,
+.loading button {
+  color: var(--text-on-action);
+}
+.balance-card,
+.balance-card :is(h2, strong),
+.balance-card > .split:first-child {
+  color: var(--text-on-balance);
+}
+.balance-card p,
+.balance-card h2 small,
+.balance-footer {
+  color: var(--text-on-balance-secondary);
+}
+.guidance,
+.guidance p,
+[data-theme="dark"] .guidance,
+[data-theme="dark"] .guidance p,
+.message:not(.error) {
+  color: var(--text-primary);
+}
+button:disabled {
+  opacity: 1;
+  color: var(--text-muted);
+  background: var(--soft);
+}
+:is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+:is(input, textarea, select):focus-visible {
+  border-color: var(--focus-ring);
+}
+@media (forced-colors: active) {
+  .nav-item.selected,
+  .bottom-nav button.selected {
+    outline: 2px solid Highlight;
+  }
+}

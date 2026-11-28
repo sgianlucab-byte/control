@@ -1,0 +1,537 @@
+/* v1.1: shared surfaces, compact hierarchy and a reserved mobile action dock. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
+.chip { max-width:100%; min-width:0; overflow-wrap:anywhere; white-space:normal; }
+.app-shell {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+main,
+.main-shell,
+.overview,
+.summary-grid,
+.card,
+.page-heading > div {
+  min-width: 0;
+}
+h1,
+h2,
+h3,
+strong,
+p,
+small,
+.setting-row span {
+  overflow-wrap: anywhere;
+}
+.page-heading {
+  margin-bottom: 20px;
+}
+.topbar {
+  height: 70px;
+}
+.eyebrow {
+  margin-bottom: 7px;
+}
+.category-card h3 {
+  min-height: 0;
+}
+.category-card {
+  padding: 18px;
+}
+.guidance {
+  margin: 16px 0 22px;
+}
+.empty {
+  padding: 18px 12px;
+}
+.empty-text {
+  padding: 14px 8px;
+}
+.empty > span {
+  width: 36px;
+  height: 36px;
+}
+.available-detail {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.available-detail > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.available-detail span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.available-detail strong {
+  font-size: 1.1rem;
+}
+.available-detail .help {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.available-detail > .text-button {
+  grid-column: 1/-1;
+  justify-self: start;
+  min-height: 32px;
+}
+.dashboard-reflection {
+  margin: 20px 0;
+}
+.setup-banner {
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: 18px;
+}
+.setup-banner > div {
+  flex: 1 1 280px;
+}
+.setup-banner p {
+  margin: 5px 0 0;
+}
+.finance-actions {
+  margin: 0 0 18px;
+}
+.settings-grid .finance-actions {
+  margin: 0;
+}
+.balance-ledger {
+  margin-top: 18px;
+}
+.simulation-launch {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.simulation-launch .help {
+  margin: 0;
+}
+.strict-toggle {
+  margin-bottom: 12px;
+}
+.compact-reflection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.compact-reflection button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.simulator > .help:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stats-filter {
+  justify-content: flex-start;
+  align-items: stretch;
+}
+.stats-filter label {
+  flex: 1;
+  max-width: 300px;
+}
+.stats-summary .metric h2 {
+  font-size: 1.6rem;
+}
+.bar-chart small {
+  font-size: 0.75rem;
+}
+.planning-number {
+  color: var(--primary);
+}
+.date-badge {
+  color: var(--ink);
+}
+.balance-footer {
+  font-size: 0.75rem;
+}
+.balance-card p,
+.balance-card h2 small {
+  color: #d3e4d8;
+}
+.guidance {
+  color: var(--guidance-ink);
+}
+.guidance p {
+  color: var(--guidance-ink);
+}
+.category-total span,
+.category-card small,
+.metric small,
+.transaction-copy small,
+.wish-bottom > span {
+  font-size: 0.8rem;
+}
+.text-button {
+  font-size: 0.85rem;
+}
+.local-status {
+  font-size: 0.75rem;
+}
+[data-theme="dark"] .gentle-warning {
+  background: #efcb8b12;
+}
+@media (max-width: 700px) {
+  .app-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .main-shell {
+    height: calc(100dvh - 134px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .topbar {
+    height: calc(48px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0
+      max(16px, env(safe-area-inset-left));
+  }
+  .mobile-brand {
+    font-size: 1.45rem;
+  }
+  .privacy {
+    font-size: 0.75rem;
+  }
+  main {
+    padding: 14px max(16px, env(safe-area-inset-right)) 24px
+      max(16px, env(safe-area-inset-left));
+  }
+  .page-heading {
+    margin-bottom: 12px;
+  }
+  .page-heading .eyebrow {
+    display: none;
+  }
+  .page-heading h1 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .cycle-label {
+    margin-bottom: 10px;
+    gap: 7px;
+    font-size: 0.75rem;
+  }
+  .cycle-label .chip {
+    padding: 4px 7px;
+    font-size: 0.75rem;
+  }
+  .cycle-days {
+    width: auto;
+    margin-top: 0;
+    flex: 1 1 100%;
+    font-size: 0.75rem;
+  }
+  .balance-card {
+    min-height: 0;
+    padding: 18px 20px;
+  }
+  .balance-card h2 {
+    font-size: 2.25rem;
+    margin: 12px 0 6px;
+  }
+  .balance-card p {
+    margin-bottom: 14px;
+    font-size: 0.8125rem;
+  }
+  .balance-card > .split:first-child {
+    font-size: 0.875rem;
+  }
+  .balance-footer {
+    font-size: 0.72rem;
+    margin-top: 9px;
+  }
+  .overview {
+    gap: 10px;
+  }
+  .summary-grid {
+    gap: 10px;
+  }
+  .summary-grid .daily {
+    order: -1;
+    padding: 13px 14px;
+  }
+  .summary-grid .daily > span {
+    font-size: 0.875rem;
+  }
+  .summary-grid .daily strong {
+    font-size: 1.4rem;
+    margin: 5px 0 3px;
+  }
+  .summary-grid .daily small {
+    font-size: 0.75rem;
+  }
+  .summary-grid .daily:first-of-type small {
+    display: none;
+  }
+  .summary-grid .metric {
+    min-height: 0;
+    padding: 12px 14px;
+  }
+  .summary-grid .metric > span:not(.metric-icon) {
+    font-size: 0.8125rem;
+  }
+  .summary-grid .metric h2 {
+    font-size: 1.25rem;
+    margin: 6px 0 2px;
+  }
+  .metric-icon {
+    display: none;
+  }
+  .available-detail {
+    padding: 12px 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .available-detail > div:last-of-type {
+    grid-column: 1/-1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .available-detail span {
+    font-size: 0.8125rem;
+  }
+  .available-detail strong {
+    font-size: 1.05rem;
+  }
+  .available-detail > .text-button {
+    min-height: 30px;
+  }
+  .guidance {
+    padding: 12px;
+    margin: 14px 0 18px;
+  }
+  .guidance p,
+  .guidance strong {
+    font-size: 0.8125rem;
+  }
+  .category-card {
+    padding: 15px;
+  }
+  .category-card h3 {
+    min-height: 38px;
+    font-size: 0.875rem;
+    margin: 11px 0 7px;
+  }
+  .category-card .progress {
+    margin-top: 12px;
+  }
+  .category-total span,
+  .category-card small {
+    font-size: 0.75rem;
+  }
+  .section-title {
+    margin-bottom: 10px;
+  }
+  .setup-banner {
+    gap: 8px 12px;
+    padding: 14px;
+  }
+  .setup-banner > div {
+    flex-basis: 100%;
+  }
+  .setup-banner .secondary,
+  .setup-banner .text-button {
+    font-size: 0.8125rem;
+  }
+  .empty {
+    padding: 14px 8px;
+  }
+  .panel .empty > span {
+    display: none;
+  }
+  .empty p {
+    margin-top: 0;
+  }
+  .dashboard-reflection {
+    margin: 16px 0;
+  }
+  .dashboard-reflection .wish-card {
+    padding: 15px;
+  }
+  .dashboard-reflection .wish-card h3 {
+    margin: 12px 0 6px;
+  }
+  .dashboard-reflection .wish-card p {
+    display: none;
+  }
+  .dashboard-reflection .wish-price {
+    font-size: 1.2rem;
+  }
+  .dashboard-reflection .wish-bottom {
+    margin-top: 8px;
+    padding-top: 3px;
+  }
+  .reflection-intro {
+    margin-bottom: 18px;
+    padding: 16px;
+  }
+  .reflection-symbol {
+    display: none;
+  }
+  .reflection-intro > div:not(.avoided) {
+    min-width: 180px;
+  }
+  .reflection-intro .avoided {
+    padding-top: 12px;
+  }
+  .finance-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .finance-actions button {
+    font-size: 0.8125rem;
+    padding: 10px;
+  }
+  .transaction {
+    gap: 8px;
+  }
+  .transaction-copy strong {
+    font-size: 0.875rem;
+  }
+  .transaction-copy small {
+    font-size: 0.75rem;
+  }
+  .transaction .amount {
+    font-size: 0.8125rem;
+  }
+  .transaction .category-icon {
+    width: 30px;
+    height: 32px;
+  }
+  .setting-row {
+    gap: 8px;
+    font-size: 0.875rem;
+    flex-wrap: wrap;
+  }
+  .setting-row .grow {
+    flex-basis: 100px;
+  }
+  .setting-row > strong {
+    max-width: 45%;
+  }
+  .setting-row small {
+    font-size: 0.75rem;
+  }
+  .settings-grid {
+    gap: 14px;
+  }
+  .stats-filter {
+    gap: 10px;
+  }
+  .stats-filter label {
+    font-size: 0.8125rem;
+    max-width: none;
+    min-width: 0;
+  }
+  .stats-filter .muted {
+    max-width: none;
+  }
+  .stats-summary .metric {
+    min-height: 105px;
+  }
+  .bar-chart {
+    gap: 6px;
+  }
+  .chart-column small {
+    font-size: 0.6875rem;
+  }
+  .compact-reflection {
+    flex-wrap: wrap;
+    font-size: 0.8125rem;
+  }
+  /* The action and tabs have their own opaque dock. Content ends above it. */
+  .bottom-nav {
+    height: calc(76px + env(safe-area-inset-bottom));
+    padding: 8px max(6px, env(safe-area-inset-right))
+      calc(6px + env(safe-area-inset-bottom))
+      max(6px, env(safe-area-inset-left));
+    align-items: center;
+  }
+  .bottom-nav::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 58px;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+  }
+  .bottom-nav button {
+    min-height: 56px;
+    min-width: 0;
+    font-size: 0.75rem;
+    line-height: 1.15;
+    gap: 6px;
+    padding: 4px 2px;
+    white-space: normal;
+  }
+  .bottom-nav button span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .quick-add {
+    z-index: 12;
+    display: flex;
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
+    width: auto;
+    height: 42px;
+    min-height: 42px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    border-radius: 10px;
+    box-shadow: none;
+    background: var(--primary);
+    color: var(--card);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  [data-theme="dark"] .quick-add {
+    color: #17291e;
+  }
+  .modal-backdrop {
+    z-index: 30;
+  }
+  .modal {
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)));
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .impact > div {
+    font-size: 0.8125rem;
+  }
+  .impact strong {
+    text-align: right;
+    overflow-wrap: normal;
+  }
+  .balance-ledger .setting-row .grow {
+    flex-basis: 140px;
+  }
+  .simulator .impact > div {
+    align-items: flex-start;
+  }
+}
